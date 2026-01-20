@@ -31,7 +31,7 @@ passport.use(
             email,
             provider: "google",
             googleId: profile.id,
-            role: "etudiant",
+            role: "client", // <-- rôle valide par défaut pour B2B
           });
         }
 

@@ -27,9 +27,11 @@ connectDB();
 // =====================
 const authRoutes = require("./routes/auth.routes");
 const userRoutes = require("./routes/user.routes");
+const prestataire = require("./routes/prestataire.route");
 
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
+app.use("/api/prestataire", prestataire);
 
 // =====================
 // Route publique test

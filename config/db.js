@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 
 // URI direct vers ta base locale novalearn
-const MONGO_URI = "mongodb://localhost:27017/novalearn";
+const MONGO_URI = "mongodb://localhost:27017/B2Bapk";
 
 const connectDB = async () => {
   try {

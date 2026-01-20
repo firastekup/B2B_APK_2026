@@ -14,19 +14,20 @@ const userSchema = new mongoose.Schema({
     lowercase: true,
   },
 
-  // 🔐 Password facultatif (Google users)
+  // 🔐 Password facultatif (pour Google users)
   password: {
     type: String,
     required: function () {
       return this.provider === "local";
     },
-    select: false, // sécurité
+    select: false, // ne renvoie pas le mot de passe dans les requêtes
   },
 
+  // 🔑 Rôles pour ton projet B2B
   role: {
     type: String,
-    enum: ["admin", "formateur", "etudiant"],
-    default: "etudiant",
+    enum: ["admin", "client", "prestataire"],
+    default: "client",
   },
 
   // 🔑 Auth provider
@@ -50,11 +51,9 @@ const userSchema = new mongoose.Schema({
   },
 });
 
-
 // 🔐 Hash password uniquement si modifié
 userSchema.pre("save", async function (next) {
-  if (!this.isModified("password")) return next();
-  if (!this.password) return next();
+  if (!this.isModified("password") || !this.password) return next();
 
   this.password = await bcrypt.hash(this.password, 10);
   next();
